@@ -75,6 +75,11 @@
     content: ""; position: absolute; top: 100%; left: 0; width: 100%; height: 18%;
     background: inherit;
   }
+  /* Tapered hands: wider at the centre, narrowing to a slightly softened tip. */
+  body.tapered .hand { border-radius: 0; }
+  body.tapered .hour   { width: 3.2%; margin-left: -1.6%; clip-path: polygon(43% 0, 57% 0, 100% 100%, 0 100%); }
+  body.tapered .minute { width: 2.2%; margin-left: -1.1%; clip-path: polygon(43% 0, 57% 0, 100% 100%, 0 100%); }
+  body.tapered .second { width: 1%;   margin-left: -0.5%; clip-path: polygon(43% 0, 57% 0, 100% 100%, 100% 118%, 0 118%, 0 100%); }
   .cap {
     position: absolute; left: 50%; top: 50%; width: 4%; height: 4%;
     transform: translate(-50%, -50%); border-radius: 50%; background: #c62828;
@@ -125,7 +130,7 @@
   @media (orientation: portrait) {
     body { flex-direction: column; }
     .panel { flex-basis: 0; width: 100%; }
-    body.panel-open .panel { flex-basis: 150px; }
+    body.panel-open .panel { flex-basis: 220px; overflow-y: auto; }
   }
 </style>
 </head>
@@ -150,6 +155,11 @@
     <label class="option">
       <span>Show seconds arm</span>
       <input type="checkbox" id="optSeconds" data-option="showSeconds">
+      <span class="switch"></span>
+    </label>
+    <label class="option">
+      <span>Tapered hands</span>
+      <input type="checkbox" id="optTapered" data-option="taperedHands">
       <span class="switch"></span>
     </label>
   </div>
@@ -195,9 +205,10 @@
   setInterval(tick, 250);
 
   // ---- Options (applied in real time, remembered between visits) ----
-  const defaults = { showSeconds: true };
+  const defaults = { showSeconds: true, taperedHands: false };
   const appliers = {
     showSeconds: (v) => document.body.classList.toggle('no-seconds', !v),
+    taperedHands: (v) => document.body.classList.toggle('tapered', v),
   };
   let options = { ...defaults };
   try { Object.assign(options, JSON.parse(localStorage.getItem('anticlock-options') || '{}')); } catch {}
