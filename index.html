@@ -103,6 +103,13 @@
   }
   tick();
   setInterval(tick, 250);
+
+  // Press F to toggle full screen.
+  document.addEventListener('keydown', (e) => {
+    if (e.key.toLowerCase() !== 'f' || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen();
+  });
 </script>
 </body>
 </html>
